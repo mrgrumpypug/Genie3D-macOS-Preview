@@ -109,8 +109,8 @@ jobs:
           python3 -c '
           import json, sys
           status = json.loads(sys.argv[1])
-          assert status.get("platform") == "macos", f"Expected platform=macos, got {status.get(\"platform\")}"
-          assert status.get("phase") == "required", f"Expected phase=required, got {status.get(\"phase\")}"
+          assert status.get("platform") == "macos", f"Expected platform=macos, got {status.get('\''platform'\'')}"
+          assert status.get("phase") == "required", f"Expected phase=required, got {status.get('\''phase'\'')}"
           print("Verified macOS installer backend status: platform=macos, phase=required")
           ' "$status_json"
 
