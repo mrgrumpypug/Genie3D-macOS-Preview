@@ -1,0 +1,12 @@
+# Genie 3D API — Python dependencies
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+pillow>=10.0.0
+rembg>=2.0.57
+trimesh>=4.0.0
+huggingface_hub>=0.20.0
+torch>=2.0.0
+scipy>=1.10.0
+diffusers>=0.30.0
+scikit-image>=0.22.0

@@ -1,0 +1,20 @@
+{
+  "productName": "Genie3D Installer Test",
+  "mainBinaryName": "genie3d-installer-test",
+  "identifier": "com.genie3d.installertest",
+  "version": "0.1.0",
+  "build": {
+    "beforeBuildCommand": "powershell.exe -NoProfile -File ../scripts/distribution/build-frontend.ps1"
+  },
+  "bundle": {
+    "targets": ["nsis", "msi"],
+    "resources": {
+      "../../distribution/stage-release-20261017-f/payload/": "payload/",
+      "../../distribution/stage-release-20261017-f/python/": "python/"
+    },
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": { "installMode": "currentUser", "displayLanguageSelector": false, "startMenuFolder": "Genie3D Installer Test", "installerHooks": "../../scripts/distribution/installer-hooks.nsh" }
+    }
+  }
+}

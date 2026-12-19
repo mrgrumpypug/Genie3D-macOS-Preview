@@ -1,0 +1,223 @@
+.notifications-popover {
+  position: fixed;
+  z-index: 12000;
+  width: min(320px, calc(100vw - 24px));
+  max-height: min(420px, calc(100dvh - 80px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  padding: 12px 10px 10px;
+  box-sizing: border-box;
+  outline: none;
+  color: var(--text-primary, #E2E8F0);
+}
+
+.notifications-popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 6px 10px;
+  flex-shrink: 0;
+}
+
+.notifications-popover-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white, #F8FAFC);
+}
+
+.notifications-popover-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.notifications-text-btn {
+  border: 0;
+  border-radius: 5px;
+  padding: 3px 6px;
+  background: transparent;
+  color: #94A3B8;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.notifications-text-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #F8FAFC;
+}
+
+.notifications-text-btn:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: -1px;
+}
+
+.notifications-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 2px;
+}
+
+.notifications-empty {
+  padding: 28px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #64748B;
+}
+
+.notifications-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 8px;
+  border-radius: 8px;
+  background: transparent;
+  transition: background 0.12s ease;
+  box-sizing: border-box;
+}
+
+.notifications-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.notifications-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notifications-row-main:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: 2px;
+  border-radius: 5px;
+}
+
+.notifications-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.notifications-dot.is-unread {
+  background: #60A5FA;
+}
+
+.notifications-dot.is-unread.is-success {
+  background: #34D399;
+}
+
+.notifications-dot.is-unread.is-warning {
+  background: #FBBF24;
+}
+
+.notifications-dot.is-unread.is-error {
+  background: #F87171;
+}
+
+.notifications-row-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notifications-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.notifications-row-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #E2E8F0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notifications-row.is-read .notifications-row-title {
+  color: #94A3B8;
+  font-weight: 400;
+}
+
+.notifications-row-time {
+  flex-shrink: 0;
+  font-size: 10px;
+  color: #64748B;
+  font-variant-numeric: tabular-nums;
+}
+
+.notifications-row-message {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #94A3B8;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.notifications-row-remove {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #64748B;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.notifications-row:hover .notifications-row-remove,
+.notifications-row-remove:focus-visible {
+  opacity: 1;
+}
+
+.notifications-row-remove:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+}
+
+.notifications-row-remove:focus-visible {
+  outline: 2px solid #60A5FA;
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notifications-text-btn,
+  .notifications-row,
+  .notifications-row-remove {
+    transition: none;
+  }
+}

@@ -1,0 +1,54 @@
+[package]
+name = "app"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+license = ""
+repository = ""
+edition = "2021"
+rust-version = "1.77.2"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+mac-remote-client = []
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+base64 = "0.22"
+arboard = "3.6.1"
+png = "0.17.16"
+bytes = "1"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-pemfile = "2"
+getrandom = "0.3"
+igd-next = { version = "=0.18.0", features = ["aio_tokio"] }
+rcgen = "0.14"
+sha2 = "0.10"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+log = "0.4"
+qrcode = { version = "0.14", default-features = false, features = ["svg"] }
+tauri = { version = "2.11.3", features = ["tray-icon"] }
+tauri-plugin-log = "2"
+rfd = "0.17.2"
+window-vibrancy = "0.8.0"
+tokio = { version = "1", features = ["io-util", "macros", "net", "process", "rt", "sync", "time"] }
+claykit = { git = "https://github.com/OuterSpacee/claykit.git", rev = "812181e15f0f7393066071da495f4aa36bc78d3d" }
+
+[target.'cfg(windows)'.dependencies]
+tauri-plugin-snap-layout = "1"
+webview2-com = "0.38.2"
+windows = { version = "0.61", features = ["Data_Xml_Dom", "Foundation", "System", "UI_Composition", "UI_Composition_Desktop", "UI_Notifications", "Win32_Foundation", "Win32_System_Registry", "Win32_System_WinRT", "Win32_System_WinRT_Composition", "Win32_UI_Shell"] }
+windows-numerics = "=0.2.0"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_Security_Cryptography", "Win32_Storage_FileSystem"] }
+

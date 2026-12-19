@@ -1,0 +1,57 @@
+.mac-remote {
+  height: 100dvh;
+  box-sizing: border-box;
+  display: grid;
+  place-items: safe center;
+  padding: clamp(16px, 5vw, 48px);
+  overflow: auto;
+  background: radial-gradient(ellipse at 42% 34%, #1a2543, #080b12 68%);
+}
+
+.mac-remote-card { width: min(520px, 100%); min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.remote-receipt, .remote-schedule, .remote-toast {
+  padding: 14px 16px;
+  border: 1px solid #46567d;
+  border-radius: 14px;
+  background: #19233b;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+.remote-receipt p { margin-top: 5px; }
+.remote-schedule { width: min(360px, calc(100vw - 48px)); margin: auto; padding: 20px; color-scheme: dark; }
+.remote-schedule::backdrop { background: #030715aa; }
+.remote-schedule input { min-width: 0; letter-spacing: normal; }
+.remote-schedule .mac-remote-actions { justify-content: flex-end; }
+.remote-toast { justify-self: stretch; pointer-events: none; color: #b6f1dc; padding: 9px 12px; }
+.mac-remote-card .btn-ghost:enabled { color: #ccdaf4; border-color: #536687; }
+.mac-remote-card .btn-ghost:disabled { opacity: .6; }
+.mac-remote-card .btn-ghost:enabled:hover { background: #294265; }
+@media (max-width: 480px) {
+  .mac-remote-card .mac-remote-photos li { flex-wrap: wrap; }
+}
+.mac-remote-form, .mac-remote-title, .mac-remote-photos { width: 100%; }
+.mac-remote-form { display: grid; gap: 10px; }
+.mac-remote-form input {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgb(166 190 255 / 27%);
+  border-radius: 9px;
+  background: #101725;
+  color: #e2e8f0;
+  font: inherit;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mac-remote-actions, .mac-remote-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.mac-remote-title { justify-content: space-between; }
+.mac-remote-photos { max-height: 240px; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.mac-remote-photos li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgb(166 190 255 / 15%);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}

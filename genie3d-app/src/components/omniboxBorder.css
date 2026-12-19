@@ -1,0 +1,114 @@
+@property --omnibox-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.genie-omnibox {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+
+.omnibox-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.omnibox-border-neutral {
+  stroke: rgba(156, 163, 181, .34);
+  transition: stroke .4s ease;
+}
+
+.omnibox-border-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: blur(5px);
+  opacity: .65;
+}
+
+.omnibox-border-ambient,
+.omnibox-border-sweep {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .45s ease;
+}
+
+.omnibox-border-ambient {
+  background: conic-gradient(from var(--omnibox-angle), #60a5fa, #a78bfa, #8ddcf5, #a78bfa, #60a5fa);
+}
+
+.omnibox-border-sweep {
+  background: conic-gradient(from var(--omnibox-angle), transparent 0deg 165deg, #8abaff00 190deg, #95c7ff88 245deg, #c4b5fd 295deg, #e5f4ff 330deg, #e5f4ff99 346deg, transparent 360deg);
+}
+
+.genie-omnibox:focus-within .omnibox-border-neutral {
+  stroke: transparent;
+}
+
+.genie-omnibox:focus-within:not([data-drag-active="true"]) {
+  box-shadow: 0 0 24px rgba(167, 139, 250, .16), 0 0 10px rgba(96, 165, 250, .13), 0 12px 32px rgba(0, 0, 0, .4);
+}
+
+.genie-omnibox:focus-within .omnibox-border-ambient {
+  animation: omnibox-orbit 18s linear infinite, omnibox-breathe 5.6s ease-in-out 1.9s infinite both;
+}
+
+.genie-omnibox:focus-within .omnibox-border-sweep {
+  animation: omnibox-wake 2.4s linear both;
+}
+
+.genie-omnibox[data-drag-active="true"] {
+  box-shadow: 0 0 35px rgba(59, 130, 246, .35);
+}
+
+.genie-omnibox[data-drag-active="true"] .omnibox-border,
+.genie-omnibox[data-drag-active="true"] .omnibox-border-halo {
+  visibility: hidden;
+}
+
+@keyframes omnibox-orbit {
+  to { --omnibox-angle: 360deg; }
+}
+
+@keyframes omnibox-wake {
+  0% { --omnibox-angle: 0deg; opacity: 0; }
+  22% { opacity: 1; }
+  58% { opacity: 1; }
+  100% { --omnibox-angle: 360deg; opacity: 0; }
+}
+
+@keyframes omnibox-breathe {
+  0%, 100% { opacity: .5; }
+  50% { opacity: .88; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genie-omnibox,
+  .omnibox-border,
+  .omnibox-border-neutral,
+  .omnibox-border-ambient,
+  .omnibox-border-sweep {
+    transition: none !important;
+  }
+
+  .genie-omnibox:focus-within .omnibox-border-ambient {
+    animation: none;
+    opacity: .8;
+  }
+
+  .genie-omnibox:focus-within .omnibox-border-sweep {
+    animation: none;
+  }
+}

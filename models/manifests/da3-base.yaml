@@ -1,0 +1,54 @@
+model:
+  id: da3-base
+  role: unordered_photos_to_mesh
+  variant: bf16
+  backend: depth-anything-3
+  adapter_id: da3-reconstruction
+display:
+  name: Genie Fusion (experimental)
+  tier: Local reconstruction
+  order: 5
+  description: DA3 evidence and separately licensed Hunyuan 2.1 completion. Experimental geometry and photo textures; sparse views retain inferred regions.
+hardware_profile:
+  estimated_ram_mb: 5000
+  minimum_ram_mb: 4000
+  estimated_vram_mb: 5500
+  precision: bf16
+  cpu_offload: none
+  vae_tiling: false
+capabilities:
+  text_to_image: false
+  image_editing: false
+  negative_prompt: false
+  recommended_for_3d: true
+  unordered_photos_to_mesh: true
+handoff:
+  unload_after_generation: true
+  release_cuda_cache: true
+  output_adapter: mesh
+installation:
+  required_files:
+  - model.safetensors
+  - config.json
+  repository: depth-anything/DA3-BASE
+  revision: f4a6c9b3c95e41c82048423d3493a81ec3fa810e
+  estimated_size_gb: 0.55
+  allow_patterns:
+  - model.safetensors
+  - config.json
+  - README.md
+default_parameters:
+  max_images: 20
+  resolution: 504
+  confidence_percentile: 40
+  mesh_voxel_resolution: 192
+license:
+  id: apache-2.0
+  commercial_use: allowed
+  redistribution: allowed-with-notice
+input_constraints:
+  min_images: 2
+  max_images: 20
+  unordered: true
+  overlapping_views_required: false
+  resolution: 504

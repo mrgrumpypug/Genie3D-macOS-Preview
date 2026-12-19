@@ -1,0 +1,51 @@
+model:
+  id: vggt-omega
+  role: arbitrary_multiview_reconstruction
+  variant: fp16
+  backend: vggt-omega
+  adapter_id: vggt-omega
+display:
+  name: VGGT-Omega
+  tier: Multi-View Reconstruction
+  order: 5
+  description: Visual Geometry Grounded Transformer with cross-view register attention.
+hardware_profile:
+  estimated_ram_mb: 4000
+  minimum_ram_mb: 2048
+  estimated_vram_mb: 5800
+  precision: fp16
+  cpu_offload: sequential
+  vae_tiling: true
+capabilities:
+  text_to_image: false
+  image_editing: false
+  negative_prompt: false
+  recommended_for_3d: true
+  arbitrary_multiview_reconstruction: true
+availability:
+  state: UNAVAILABLE
+  reason: Experimental weights only; a verified reconstruction adapter is not implemented.
+handoff:
+  unload_after_generation: true
+  release_cuda_cache: true
+  output_adapter: mesh
+installation:
+  required_files:
+  - vggt_omega_1b_512.pt
+  repository: wincentIsMe/VGGT-Omega
+  revision: 1e7413505a5762ff2127cb2259bd9e742a73a021
+  allow_patterns:
+  - vggt_omega_1b_512.pt
+  - LICENSE*
+  - README.md
+default_parameters:
+  resolution: 512
+  max_images: 20
+license:
+  id: meta-research
+  commercial_use: review-required
+input_constraints:
+  min_images: 2
+  max_images: 20
+  resolution: 512
+  max_size_mode: true

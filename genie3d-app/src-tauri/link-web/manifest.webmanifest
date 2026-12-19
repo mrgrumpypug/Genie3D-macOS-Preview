@@ -1,0 +1,14 @@
+{
+  "name": "Genie3D Link",
+  "short_name": "Genie3D Link",
+  "description": "Send photos from your phone to Genie 3D on your local network.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#121524",
+  "theme_color": "#121524",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
+

@@ -1,0 +1,11 @@
+{
+  "productName": "Genie 3D",
+  "identifier": "com.genie3d.decemberalpha",
+  "bundle": {
+    "targets": ["nsis"],
+    "resources": {
+      "../../distribution/stage-alpha/payload/": "payload/",
+      "../../distribution/stage-alpha/python/": "python/"
+    }
+  }
+}

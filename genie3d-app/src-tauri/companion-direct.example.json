@@ -1,0 +1,6 @@
+{
+  "address": "https://[2001:db8::1]:5393",
+  "bind": "[::]:5393",
+  "certificateFile": "C:/path/to/computer-fullchain.pem",
+  "privateKeyFile": "C:/path/to/computer-private-key.pem"
+}

@@ -1,0 +1,40 @@
+.liquid-generation {
+  position: absolute;
+  inset: 49px 0 0;
+  z-index: 125;
+  overflow: hidden;
+}
+
+.liquid-layer, .liquid-stage, .liquid-coat {
+  position: absolute;
+  inset: 0;
+}
+
+.liquid-layer, .liquid-coat {
+  background:
+    radial-gradient(ellipse at 50% 42%, #172f57 0%, #0c1932 42%, #050b18 80%, #040812 100%);
+}
+
+.liquid-fallback {
+  position: absolute;
+  inset: 0 0 120px;
+  margin: auto;
+  width: min(32vw, 32vh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 64% 22%, #fff, #93eaff 14%, #2456ff 44%, #19008b 68%, #93eaff 90%);
+}
+
+.liquid-progress {
+  width: min(496px, calc(100% - 32px));
+  margin: 0 auto;
+  max-height: calc(100% - 32px);
+  font-variant-numeric: tabular-nums;
+}
+
+.liquid-progress .progress-track { flex-shrink: 0; }
+.liquid-progress .btn-ghost { color: #b6c8e3; }
+.liquid-progress .progress-fill { background: linear-gradient(90deg, #4468ff, #87dcff, #e6d6ff); }
+@media (prefers-reduced-motion: reduce) {
+  .liquid-progress .progress-fill { animation: none; }
+}

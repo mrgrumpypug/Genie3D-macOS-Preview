@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/inter/latin.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="description" content="Genie3D Preview Alpha — local photo-to-3D generation with Hunyuan3D 2.1 and Genie Fusion 2.5." />
+  <title>Genie3D Preview Alpha</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+    html.desktop-popup,
+    body.desktop-popup {
+      background: transparent !important;
+    }
+  </style>
+</head>
+
+<body>
+  <svg id="liquid-glass-filters" aria-hidden="true" style="position:absolute;width:0;height:0;pointer-events:none"><defs><filter id="liquid-glass-refract"><feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

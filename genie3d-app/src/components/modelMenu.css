@@ -1,0 +1,62 @@
+.model-caption, .model-option, .model-photo-note {
+  padding: 0 12px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.model-caption {
+  min-height: 34px;
+  font-size: 12px;
+  color: #98a7be;
+  font-weight: 500;
+}
+.model-caption .omnibox-popup-action {
+  margin: 0 -7px 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #b7c3d6;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.model-caption .omnibox-popup-action:hover, .model-back:hover { background: #ffffff10; color: white; }
+.model-back { display: none; cursor: pointer; gap: 5px; padding-left: 8px; align-self: flex-start; }
+[data-menu-layout="compact"] .model-back { display: flex; }
+.model-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 18px;
+  min-height: 44px;
+  padding-block: 8px;
+  cursor: pointer;
+  transition: background-color .24s;
+}
+.model-option > span:first-child { overflow-wrap: anywhere; }
+.model-option > svg { grid-column: 3; justify-self: center; color: #a4b4cd; }
+[data-menu-layout="left"] [data-menu-trigger] .model-icon-next { transform: rotate(180deg); }
+.model-option > small, .model-photo-note { font-size: 12px; font-weight: 400; color: #a8b8cf; }
+.model-photo-note { min-height: 34px; }
+.model-option[aria-expanded="true"] { background: #ffffff0f; }
+.omnibox-popup-row.model-option[aria-checked="true"] { color: #f7faff; background: #428aff29; font-weight: 600; }
+.model-option .model-icon-check { color: #94c1ff; stroke-width: 2.5; }
+.model-warning { display: inline-flex; color: #ffba52; }
+.model-warning svg { width: 14px; height: 14px; }
+.model-option[data-download] { color: #b1bfd4; font-size: 13px; }
+.model-option:hover .model-icon-download { color: #a5cbff; }
+[data-menu-trigger="instructions"] { margin-top: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-desktop-popup] .model-option { animation: model-item-arrival .32s ease-out both; }
+  @keyframes model-item-arrival { from { opacity: 0; transform: translateY(3px); } }
+}

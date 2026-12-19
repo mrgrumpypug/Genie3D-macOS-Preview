@@ -1,0 +1,632 @@
+/* ==========================================================================
+   Genie3D Floating Guidance, Tutorial & Banner Card System
+   Glassmorphic cards inspired by clean fading hero headers, pill CTAs,
+   toggle rows, and monochrome circular confirmation timers.
+   ========================================================================== */
+
+/* Keep the Home controls in the same place when the tour gives way to tips. */
+@media (max-height: 650px) {
+  body:has(.guidance-deck, .tour-drop) .home-shortcuts {
+    margin-bottom: min(130px, 650px - 100dvh);
+  }
+}
+@media (min-width: 520px) and (min-height: 720px), (max-width: 519px) {
+  body:has(.guidance-deck, .tour-drop) .home-shortcuts {
+    margin-bottom: clamp(0px, 840px - 100dvh, 68px);
+  }
+}
+
+/* Count the exposed top edges in the box measured for placement. */
+.guidance-stack {
+  display: grid;
+  --stack-step: 13px;
+  --depth-1: calc(-1 * var(--stack-step));
+  --depth-2: calc(-2 * var(--stack-step));
+  --depth-3: var(--depth-2);
+}
+.is-tight .guidance-stack, .guidance-stack.is-tight { --stack-step: 7px; }
+.guidance-stack:has(> [data-depth="1"]) { padding-top: var(--stack-step); }
+.guidance-stack:has(> [data-depth="2"]) { padding-top: calc(2 * var(--stack-step)); }
+
+.guidance-stack > [data-depth] {
+  position: relative;
+  grid-area: 1/1;
+  transform-origin: center top;
+}
+.guidance-stack > [data-depth="0"] { z-index: 4; }
+.guidance-stack > [data-depth="1"] { z-index: 3; transform: translateY(var(--depth-1)) scale(.943); }
+.guidance-stack > [data-depth="2"] { z-index: 2; transform: translateY(var(--depth-2)) scale(.878); }
+.guidance-stack > [data-depth="3"] { z-index: 1; transform: translateY(var(--depth-3)) scale(.84); opacity: 0; }
+
+.guidance-stack > [data-depth]:not([data-depth="0"]) {
+  pointer-events: none;
+  border: 1px solid #bac9fa52;
+  background: linear-gradient(112deg, #343d5e, #252c43);
+  box-shadow: inset 0 1px 0 #ffffff17, 0 5px 12px #02041552;
+}
+.quick-card::after, .tour-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #070a16;
+  pointer-events: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quick-card::after, .tour-layer::after { transition: opacity .32s ease; }
+}
+.guidance-stack > [data-depth="1"]::after { opacity: .08; }
+.guidance-stack > [data-depth="2"]::after { opacity: .25; }
+
+.guidance-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  background: rgba(3, 6, 14, 0.52);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.guidance-card {
+  position: fixed;
+  max-height: calc(100dvh - 94px);
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: auto;
+  background: linear-gradient(160deg, #1d243bed, #101422f5);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  pointer-events: auto;
+  animation: guidance-card-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes guidance-card-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── Sizes ──────────────────────────────────────────────────────────────── */
+.guidance-card.is-mini {
+  width: min(264px, calc(100vw - 24px));
+}
+.guidance-card.is-normal {
+  width: min(324px, calc(100vw - 24px));
+}
+.guidance-card.is-large {
+  width: min(392px, calc(100vw - 24px));
+}
+.guidance-card.is-maxi {
+  width: min(468px, calc(100vw - 24px));
+}
+
+/* ── Centered Banner Placements ─────────────────────────────────────────── */
+.guidance-card.banner-top {
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.guidance-card.banner-center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.guidance-card.banner-bottom {
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ── Hero Header + Ratios + Tones ───────────────────────────────────────── */
+.guidance-hero {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.guidance-hero.ratio-compact {
+  aspect-ratio: 2.35 / 1;
+  max-height: 120px;
+}
+.guidance-hero.ratio-standard {
+  aspect-ratio: 16 / 9;
+  max-height: 164px;
+}
+.guidance-hero.ratio-square {
+  aspect-ratio: 1 / 1;
+  max-height: 220px;
+}
+.guidance-hero.ratio-wide {
+  aspect-ratio: 21 / 9;
+  max-height: 110px;
+}
+
+.tone-cobalt { --ink-hue: -38deg; --tip-accent: #93caff; }
+.tone-lavender { --ink-hue: 0deg; --tip-accent: #c6b7ff; }
+.tone-ocean { --ink-hue: 35deg; --tip-accent: #92dbff; }
+.tone-mint { --ink-hue: -12deg; --tip-accent: #81eee1; }
+.tone-sunrise { --ink-hue: 20deg; --tip-accent: #ffc696; }
+.tone-honey { --ink-hue: 0deg; --tip-accent: #ffda84; }
+.tone-jade { --ink-hue: 0deg; --tip-accent: #90fac5; }
+.tone-rose { --ink-hue: -19deg; --tip-accent: #ffafd8; }
+.tone-obsidian { --ink-hue: 0deg; --tip-accent: #c9d4e4; }
+
+.guidance-ink {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  filter: hue-rotate(var(--ink-hue));
+  mask-image: linear-gradient(black, #0008 53%, transparent);
+  opacity: .8;
+}
+
+.guidance-ink img, .guidance-ink canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guidance-ink img { transform: scale(1.1333, 1.25); }
+:is(.tone-cobalt, .tone-sunrise, .tone-ocean) .guidance-ink > * { rotate: 180deg; }
+.guidance-hero.tone-obsidian .guidance-ink { filter: grayscale(1); opacity: .3; }
+
+.guidance-art {
+  position: relative;
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px #05092155) drop-shadow(0 1px 2px #080f394d);
+}
+
+.guidance-hero-image, .guidance-hero-video { position: relative; }
+
+.guidance-card button:focus-visible, .quick-deck button:focus-visible {
+  outline: 2px solid #a9cbff;
+  outline-offset: 1px;
+}
+
+.guidance-hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.guidance-video-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(248, 250, 252, 0.86);
+  background: rgba(11, 15, 24, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.guidance-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(11, 15, 24, 0.48);
+  color: rgba(248, 250, 252, 0.88);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  transition: background 0.15s ease;
+}
+.guidance-close-btn:hover {
+  background: rgba(11, 15, 24, 0.78);
+}
+
+/* ── Body ───────────────────────────────────────────────────────────────── */
+.guidance-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+
+.guidance-card.is-mini .guidance-body {
+  padding: 12px 14px 14px;
+  gap: 8px;
+}
+
+.guidance-copy-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guidance-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(147, 197, 253, 0.86);
+}
+
+.guidance-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #F8FAFC;
+}
+
+.guidance-card.is-mini .guidance-title {
+  font-size: 14px;
+}
+
+.guidance-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: rgba(226, 232, 240, 0.74);
+}
+
+/* ── Toggle Rows (Inspiration #3) ───────────────────────────────────────── */
+.guidance-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  text-align: left;
+}
+
+.guidance-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.guidance-toggle-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.guidance-toggle-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+.guidance-toggle-desc {
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(226, 232, 240, 0.62);
+}
+
+.guidance-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s ease;
+}
+
+.guidance-switch.is-on {
+  background: #3B82F6;
+}
+
+.guidance-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  transition: transform 0.18s ease;
+}
+
+.guidance-switch.is-on .guidance-switch-knob {
+  transform: translateX(16px);
+}
+
+/* ── Don't Show Again Checkbox ──────────────────────────────────────────── */
+.guidance-dont-show {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: rgba(226, 232, 240, 0.68);
+  cursor: pointer;
+  user-select: none;
+}
+
+.guidance-dont-show input {
+  accent-color: #FFFFFF;
+  cursor: pointer;
+}
+
+/* ── Actions & Pill CTA ─────────────────────────────────────────────────── */
+.guidance-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.guidance-primary-btn {
+  flex: 1;
+  min-height: 36px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: none;
+  background: #FFFFFF;
+  color: #0B0F1A;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.guidance-card.is-mini .guidance-primary-btn {
+  min-height: 32px;
+  font-size: 12px;
+}
+
+.guidance-primary-btn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.guidance-primary-btn:disabled {
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(248, 250, 252, 0.65);
+  cursor: not-allowed;
+}
+
+.guidance-secondary-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(226, 232, 240, 0.85);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.guidance-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Monochrome Countdown Ring ──────────────────────────────────────────── */
+.guidance-countdown-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.guidance-countdown-num {
+  position: absolute;
+  font-size: 9px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guidance-card, .guidance-card * { animation: none !important; transition: none !important; }
+  .guidance-ink canvas { display: none; }
+}
+
+.guidance-hero-image {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.tutorial-reference-pill {
+  position: fixed;
+  bottom: 42px;
+  right: 16px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color: #F8FAFC;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.tutorial-reference-thumb {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.tutorial-reference-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 1050px) {
+  .tutorial-reference-label { display: none; }
+
+  /* Center the hint between the tool rail (80px) and the compact demo exit (160px). */
+  body:has(.tutorial-reference-pill) .history-workspace .viewport-hint {
+    left: calc(50% - 40px);
+    max-width: calc(100% - 240px);
+    padding-inline: 12px;
+    column-gap: 12px;
+  }
+}
+
+.tutorial-reference-exit {
+  margin-left: 4px;
+  padding: 4px 9px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tutorial-reference-exit:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ── Compact Horizontal Banner Mode (auto-used in tight whitespace) ─────── */
+.guidance-card.is-banner-compact {
+  width: min(500px, calc(100vw - 32px));
+  flex-direction: row;
+  align-items: center;
+  border-radius: 18px;
+}
+
+.guidance-card.is-banner-compact .guidance-hero {
+  width: 92px;
+  min-width: 92px;
+  height: auto;
+  aspect-ratio: auto;
+  max-height: none;
+  align-self: stretch;
+}
+
+.guidance-card.is-banner-compact .guidance-art {
+  width: 82%;
+  height: 76px;
+}
+.guidance-card.is-banner-compact .guidance-ink {
+  mask-image: linear-gradient(90deg, black, transparent);
+}
+.guidance-card.is-banner-compact .guidance-body {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  gap: 4px;
+  text-align: left;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.guidance-card.is-banner-compact .guidance-copy-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.guidance-card.is-banner-compact .guidance-title {
+  font-size: 13.5px;
+}
+
+.guidance-card.is-banner-compact .guidance-text {
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.guidance-card.is-banner-compact .guidance-dont-show {
+  justify-content: flex-start;
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.guidance-card.is-banner-compact .guidance-actions {
+  flex-shrink: 0;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 4px;
+  margin-top: 0;
+  margin-left: 10px;
+}
+
+.guidance-card.is-banner-compact .guidance-secondary-btn {
+  font-size: 11px;
+  min-height: 27px;
+  background: transparent;
+  border-color: transparent;
+}
+
+.guidance-card.is-banner-compact .guidance-primary-btn {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+.guidance-card.is-banner-compact .guidance-close-btn {
+  top: 6px;
+  left: 6px;
+  right: auto;
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+
+@media (max-width: 519px) {
+  .guidance-card.is-banner-compact .guidance-body {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 10px 8px 0;
+  }
+  .guidance-card.is-banner-compact .guidance-hero { width: 22%; min-width: 0; }
+  .guidance-card.is-banner-compact .guidance-actions { margin: 0; flex-direction: row; align-items: center; }
+  .guidance-card.is-banner-compact .guidance-actions button { padding: 0 5px; font-size: 11px; }
+}

@@ -1,0 +1,124 @@
+name: macOS Tiny Installer Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  apple-silicon:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: genie3d-app/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install build dependencies
+        run: |
+          test "$(uname -m)" = arm64
+          rustup target add aarch64-apple-darwin
+          npm ci --prefix genie3d-app
+
+      - name: Stage weight-free macOS payload and standalone Python bootstrap
+        run: |
+          python3 scripts/distribution/stage_macos.py --output distribution/stage-macos
+
+      - name: Build tiny macOS arm64 DMG installer
+        id: build
+        working-directory: genie3d-app
+        env:
+          VITE_GENIE_AUTO_SETUP: '1'
+        run: |
+          npx --no-install tauri build --target aarch64-apple-darwin --bundles dmg --config src-tauri/tauri.macos-installer.conf.json
+
+      - name: Verify DMG, codesign, bundled bootstrap, and installer backend smoke test
+        run: |
+          out="genie3d-app/src-tauri/target/aarch64-apple-darwin/release/bundle"
+          result="$(find "$out/dmg" -maxdepth 1 -name '*.dmg' -print -quit)"
+          test -f "$result"
+
+          dmg_bytes="$(stat -f%z "$result")"
+          echo "DMG path: $result"
+          echo "DMG size: $dmg_bytes bytes ($(du -h "$result" | cut -f1))"
+          # Ensure no model weights or heavy PyTorch wheels were bundled
+          test "$dmg_bytes" -lt 157286400
+
+          hdiutil verify "$result"
+          (cd "$out/dmg" && shasum -a 256 "$(basename "$result")") > "$out/dmg/SHA256SUMS.txt"
+          cat "$out/dmg/SHA256SUMS.txt"
+
+          volume="$(mktemp -d)"
+          tmp_data="$(mktemp -d)"
+          server_pid=""
+          cleanup() {
+            if [ -n "$server_pid" ]; then
+              kill "$server_pid" 2>/dev/null || true
+              wait "$server_pid" 2>/dev/null || true
+            fi
+            hdiutil detach "$volume" -quiet || true
+            rmdir "$volume" 2>/dev/null || true
+            rm -rf "$tmp_data" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          hdiutil attach "$result" -nobrowse -readonly -mountpoint "$volume" -quiet
+          app="$(find "$volume" -maxdepth 1 -type d -name '*.app' -print -quit)"
+          test -d "$app"
+          test -f "$app/Contents/Info.plist"
+
+          executable="$(plutil -extract CFBundleExecutable raw -o - "$app/Contents/Info.plist")"
+          lipo "$app/Contents/MacOS/$executable" -verify_arch arm64
+          codesign --verify --deep --strict "$app"
+
+          resources="$app/Contents/Resources"
+          test -f "$resources/payload/genie3d_api/installer_setup.py"
+          test -x "$resources/python/bin/python3"
+
+          GENIE_DATA_DIR="$tmp_data" PYTHONPATH="$resources/payload" \
+            "$resources/python/bin/python3" -m uvicorn genie3d_api.installer_setup:app \
+            --host 127.0.0.1 --port 18765 &
+          server_pid=$!
+
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:18765/health >/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+
+          health_json="$(curl -sf http://127.0.0.1:18765/health)"
+          status_json="$(curl -sf http://127.0.0.1:18765/setup/status)"
+          echo "GET /health -> $health_json"
+          echo "GET /setup/status -> $status_json"
+
+          python3 -c '
+          import json, sys
+          status = json.loads(sys.argv[1])
+          assert status.get("platform") == "macos", f"Expected platform=macos, got {status.get(\"platform\")}"
+          assert status.get("phase") == "required", f"Expected phase=required, got {status.get(\"phase\")}"
+          print("Verified macOS installer backend status: platform=macos, phase=required")
+          ' "$status_json"
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.build.outcome == 'success'
+        with:
+          name: genie3d-macos-arm64-installer
+          path: |
+            genie3d-app/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/*.dmg
+            genie3d-app/src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/SHA256SUMS.txt
+          if-no-files-found: error

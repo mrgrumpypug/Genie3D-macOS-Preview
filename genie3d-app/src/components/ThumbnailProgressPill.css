@@ -1,0 +1,12 @@
+@import './ReferenceGenerationVisualizer.css';
+
+/* Keep the viewport's glass material; scale only the pill and type for thumbnails. */
+.reference-progress-pill.thumbnail-progress-pill {
+  min-width: 46px;
+  height: 28px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 2;
+}

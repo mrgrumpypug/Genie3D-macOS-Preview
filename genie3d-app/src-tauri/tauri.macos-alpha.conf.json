@@ -1,0 +1,23 @@
+{
+  "productName": "Genie 3D",
+  "identifier": "com.genie3d.decemberalpha",
+  "bundle": {
+    "targets": ["dmg"],
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "signingIdentity": "-"
+    }
+  },
+  "app": {
+    "windows": [{
+      "label": "main",
+      "title": "Genie 3D",
+      "width": 1280,
+      "height": 800,
+      "resizable": true,
+      "decorations": true,
+      "transparent": false,
+      "dragDropEnabled": false
+    }]
+  }
+}

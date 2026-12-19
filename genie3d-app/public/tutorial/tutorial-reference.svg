@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240">
+  <title>R-01 Genie</title>
+  <defs>
+    <radialGradient id="bg" cy="38%" r="72%">
+      <stop stop-color="#234185"/>
+      <stop offset="1" stop-color="#070b14"/>
+    </radialGradient>
+    <linearGradient id="shell" x2="25%" y2="100%">
+      <stop stop-color="#fff"/>
+      <stop offset=".55" stop-color="#d5dceb"/>
+      <stop offset="1" stop-color="#93a1c2"/>
+    </linearGradient>
+    <radialGradient id="glass" cy="35%">
+      <stop stop-color="#154660"/>
+      <stop offset="1" stop-color="#07111f"/>
+    </radialGradient>
+    <g id="leg">
+      <path d="M15 104H36L40 144L34 188" fill="none" stroke="#212c40" stroke-width="14"/>
+      <path d="M31 110L35 140H45L42 110Z" fill="url(#shell)"/>
+      <circle cx="36" cy="109" r="15" fill="url(#shell)"/>
+      <circle cx="36" cy="109" r="10" fill="#7586a4" stroke="#53617c" stroke-width="2"/>
+      <circle cx="40" cy="143" r="11" fill="#4a5872" stroke="url(#shell)" stroke-width="4"/>
+      <path d="M31 152L36 147H47L51 156L47 182H28L26 160Z" fill="url(#shell)"/>
+      <path d="M34 183L35 171H42L41 183Z" fill="#212c40"/>
+      <rect x="30" y="181" width="15" height="17" rx="6" fill="#64748b"/>
+      <path d="M23 212V200L29 192H47L54 204V212Z" fill="url(#shell)"/>
+      <path d="M23 211H54" stroke="#3c495e" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="360" height="240" rx="18" fill="url(#bg)"/>
+  <ellipse cx="180" cy="213" rx="70" ry="7" fill="#020617"/>
+  <g transform="translate(180)">
+    <use href="#leg"/>
+    <use href="#leg" transform="scale(-1 1)"/>
+    <rect x="-11" y="77" width="22" height="23" rx="7" fill="#212c40"/>
+    <path d="M-21 101L-15 93H15L21 101V123L14 135H-14L-21 123Z" fill="url(#shell)"/>
+    <rect x="-13" y="107" width="26" height="24" rx="5" fill="#e1e8f7"/>
+    <rect x="-6" y="116" width="12" height="4" rx="2" fill="#53d8ed" stroke="#3c495e"/>
+    <g transform="rotate(-4 0 56)">
+      <path d="M-47 46V16" stroke="#b3c2de" stroke-width="4" stroke-linecap="round"/>
+      <rect x="-51" y="42" width="102" height="28" rx="10" fill="url(#shell)"/>
+      <rect x="-42" y="45" width="84" height="22" rx="5" fill="#212c40"/>
+      <path d="M-35 42L-24 32H24L35 42V70L24 80H-24L-35 70Z" fill="url(#shell)"/>
+      <rect x="-24" y="29" width="48" height="54" rx="10" fill="url(#shell)"/>
+      <path d="M-20 45L-11 36H11L20 45V67L11 76H-11L-20 67Z" fill="#36435b"/>
+      <circle cy="56" r="17" fill="url(#glass)" stroke="#07111f" stroke-width="2"/>
+      <path d="M-11 57L-7 53L-3 57M3 57L7 53L11 57" fill="none" stroke="#8affff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

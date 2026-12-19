@@ -1,0 +1,57 @@
+model:
+  id: flux2-klein-9b
+  adapter_id: flux2-klein-gguf
+  role: text_to_reference
+  variant: q4
+  backend: diffusers
+hardware_profile:
+  tested_vram_mb: 7600
+  tested_ram_mb: 13800
+  minimum_ram_mb: 6144
+  tested_device: RTX_4060_Laptop
+  precision: int4
+  cpu_offload: selective
+  vae_tiling: true
+capabilities:
+  text_to_image: true
+  image_editing: true
+  negative_prompt: false
+  recommended_for_3d: true
+handoff:
+  unload_after_generation: true
+  release_cuda_cache: true
+  output_adapter: canonical_3d_reference
+installation:
+  required_files:
+  - '*Q4_K_M*.gguf'
+  - config.json
+  - text_encoder/config.json
+  - text_encoder/*.safetensors
+  repository: unsloth/FLUX.2-klein-9B-GGUF
+  allow_patterns:
+  - '*Q4_K_M*'
+  - '*.json'
+  extras:
+  - repository: OzzyGT/flux2_klein_9B_bnb_4bit_text_encoder
+    subdirectory: text_encoder
+  shared_components:
+  - model: flux2-klein-4b
+    required_files:
+    - tokenizer/tokenizer.json
+    - scheduler/scheduler_config.json
+    - vae/config.json
+    - vae/*.safetensors
+    allow_patterns:
+    - tokenizer/*
+    - scheduler/*
+    - vae/*
+display:
+  name: FLUX.2 klein 9B (Q4)
+  tier: Experimental
+  order: 2
+  description: Local reference generation with CPU offloading.
+default_parameters:
+  steps: 4
+  guidance_scale: 4.0
+  width: 512
+  height: 512

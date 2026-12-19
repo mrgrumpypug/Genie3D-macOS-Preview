@@ -1,0 +1,45 @@
+model:
+  id: mage-flow-turbo
+  role: text_to_reference
+  variant: bf16
+  backend: mage-flow
+  adapter_id: mage-flow
+display:
+  name: Mage-Flow-Turbo
+  tier: Experimental
+  order: 4
+  description: Local hardware validation pending.
+hardware_profile:
+  estimated_ram_mb: 24000
+  minimum_ram_mb: 24000
+  estimated_vram_mb: 7000
+  precision: bf16
+  cpu_offload: sequential
+  vae_tiling: true
+capabilities:
+  text_to_image: true
+  image_editing: false
+  negative_prompt: false
+  recommended_for_3d: false
+  text_to_reference: true
+handoff:
+  unload_after_generation: true
+  release_cuda_cache: true
+  output_adapter: canonical_3d_reference
+installation:
+  required_files:
+  - config.json
+  - '*.safetensors'
+  repository: microsoft/Mage-Flow-Turbo
+  revision: null
+default_parameters:
+  steps: 4
+  guidance_scale: 1.0
+  width: 512
+  height: 512
+license:
+  id: upstream-terms
+  commercial_use: review-required
+availability:
+  state: UNAVAILABLE
+  reason: Official repository returned RepositoryNotFoundError on 2026-09-20.

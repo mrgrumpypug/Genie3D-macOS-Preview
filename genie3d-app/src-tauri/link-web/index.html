@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#121524" />
+    <meta name="description" content="Send photos from your phone directly to Genie 3D on your local network." />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <title>Genie3D Link</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">
+          <img src="/icon.svg" alt="" width="34" height="34" class="brand-icon-img" />
+        </div>
+        <div>
+          <h1>Genie3D Link</h1>
+          <p class="eyebrow">Local photo transfer</p>
+        </div>
+        <div class="topbar-controls">
+          <button type="button" class="topbar-install" id="topbar-install" aria-label="Add to home screen">
+            <span class="pill-plus">+</span><span>Home</span>
+          </button>
+          <div class="connection" id="connection"><i></i><span>Connecting...</span></div>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="send-heading">
+        <p class="step">PHONE <span></span> GENIE 3D</p>
+        <h2 id="send-heading">Send the angles.<br />Build the object.</h2>
+        <p>Photos stay on this Wi-Fi network and appear in Genie 3D for review.</p>
+      </section>
+
+      <section class="actions" aria-label="Add photos">
+        <label class="action primary">
+          <input id="camera-input" type="file" accept="image/*" capture="environment" />
+          <span class="action-icon" aria-hidden="true">⌾</span>
+          <strong>Take a photo</strong>
+          <small>Use the rear camera</small>
+        </label>
+        <label class="action">
+          <input id="gallery-input" type="file" accept="image/png,image/jpeg,image/webp" multiple />
+          <span class="action-icon" aria-hidden="true">▦</span>
+          <strong>Choose photos</strong>
+          <small>Up to 20 images</small>
+        </label>
+      </section>
+
+      <section class="selection" id="selection" hidden>
+        <div class="selection-head">
+          <div>
+            <h3>Ready to send</h3>
+            <p id="selection-count">0 photos</p>
+          </div>
+          <button class="text-button" type="button" id="clear-button">Clear</button>
+        </div>
+        <div class="photo-grid" id="photo-grid"></div>
+        <button class="send-button" type="button" id="send-button">
+          <span id="send-label">Send to Genie 3D</span>
+          <span class="send-count" id="send-count">0</span>
+        </button>
+        <div class="progress" id="progress" hidden><span></span></div>
+      </section>
+
+      <section class="status-card" id="status-card" role="status" aria-live="polite">
+        <div class="status-symbol" id="status-symbol">✓</div>
+        <div>
+          <strong id="status-title">Ready</strong>
+          <p id="status-message">Choose photos to begin.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p>Keep Genie 3D open while sending.</p>
+        <button type="button" id="install-button">Add to Home Screen</button>
+      </footer>
+
+      <!-- Tiny Liquid Glass Add to Home Screen Popup -->
+      <aside class="liquid-glass-popup" id="install-popup" role="dialog" aria-labelledby="popup-title" hidden>
+        <div class="glass-sheen" aria-hidden="true"></div>
+        <button type="button" class="popup-close" id="popup-close-btn" aria-label="Dismiss">×</button>
+
+        <div class="popup-main">
+          <div class="popup-icon-frame">
+            <img src="/icon.svg" alt="Genie3D Link" width="46" height="46" class="popup-icon-img" />
+            <div class="popup-icon-glow" aria-hidden="true"></div>
+          </div>
+          <div class="popup-details">
+            <div class="popup-badge-row">
+              <span class="popup-badge" id="popup-platform-tag">PWA SHORTCUT</span>
+            </div>
+            <h4 id="popup-title">Add to Home Screen</h4>
+            <p id="popup-desc">Fast 1-tap photo sending from your phone.</p>
+          </div>
+          <button type="button" class="popup-action" id="popup-action-btn">
+            <span id="popup-action-label">Add</span>
+          </button>
+        </div>
+
+        <!-- Step-by-step guidance for iOS Safari or manual browser install -->
+        <div class="popup-guide" id="popup-guide" hidden>
+          <div class="guide-step" id="guide-step-1">
+            <span class="guide-badge">1</span>
+            <span class="guide-text" id="guide-step-1-text">Tap <strong>Share</strong> <span class="ios-glyph" aria-hidden="true">⎋</span> below</span>
+          </div>
+          <div class="guide-step" id="guide-step-2">
+            <span class="guide-badge">2</span>
+            <span class="guide-text" id="guide-step-2-text">Choose <strong>Add to Home Screen</strong> <span class="ios-glyph" aria-hidden="true">⊞</span></span>
+          </div>
+          <div class="ios-down-arrow" id="ios-down-arrow" aria-hidden="true">
+            <span>↓</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

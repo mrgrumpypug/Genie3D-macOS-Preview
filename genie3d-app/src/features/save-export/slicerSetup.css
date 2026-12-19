@@ -1,0 +1,8 @@
+.slicer-setup { flex-shrink:0; min-width:0; margin:8px 0 12px; }
+.slicer-setup p[role=status] { margin:0; color:#aab8cc; font-size:12px; line-height:1.55; overflow-wrap:anywhere; }
+.slicer-setup p[role=alert] { margin-top:8px; color:#fca5a5; }
+.slicer-setup-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.slicer-setup .slicer-setup-actions button { padding:7px 10px; border-radius:8px; background:#192537; border:1px solid #35445a; color:#e2e8f0; font-size:12px; cursor:pointer; }
+.slicer-setup .slicer-setup-actions button.slicer-download { color:#bfdbfe; background:#1e427455; border-color:#426ca2; }
+.slicer-setup-actions button:disabled { opacity:.6; cursor:default; }
+.slicer-setup-actions button:hover:enabled, .slicer-setup-actions button:focus-visible { border-color:#93c5fd; }

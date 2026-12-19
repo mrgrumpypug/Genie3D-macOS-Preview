@@ -1,0 +1,89 @@
+# Machine-local configuration and credentials
+/distribution/
+/config.json
+/.dsh-acl-recovery/
+/1
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments and caches
+/venv/
+/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# JavaScript and Rust build output
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/target/
+/tools/*/target/
+/tools/*/build/
+/bin/
+*.local
+
+# Downloaded model code and weights
+/Hunyuan3D/
+/TRELLIS/
+/TripoSR/
+/TRELLIS_2_temp/
+/TRELLIS_v1/
+/TRELLIS_v1_backup/
+/Hunyuan3D-weights/
+/models/*
+!/models/manifests/
+!/models/manifests/**
+/genie3d_api/models/
+*.ckpt
+*.gguf
+*.onnx
+*.pt
+*.pth
+*.safetensors
+
+# Datasets, generated assets, and user projects
+/data/
+/datasets/
+/ldraw/
+/omr/
+/output/
+/deepseek-verify-*/
+/projects/
+/Genie3D-Companion/
+/public/ldraw_meshes/
+/scratch/
+/*.glb
+/*.png
+
+# Logs, temporary files, and backups
+# Downloaded, hash-pinned local text runtime (source installer remains tracked).
+/runtimes/prompt-planner/
+/logs/
+/backups/
+/.task-backups/
+/.test-tmp/
+*.log
+/api_log.txt
+*.tmp
+*.temp
+*.bak
+
+# Editors and operating systems
+/.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

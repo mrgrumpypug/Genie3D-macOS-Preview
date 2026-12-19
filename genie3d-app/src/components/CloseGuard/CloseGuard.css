@@ -1,0 +1,48 @@
+.close-guard-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.close-guard-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--popup-backdrop);
+}
+
+.close-guard-dialog {
+  position: relative;
+  width: min(440px, 100%);
+  padding: 26px 28px;
+  border-radius: 18px;
+  background: var(--popup-glass-background);
+  border: var(--popup-glass-border);
+  box-shadow: var(--popup-glass-shadow);
+  backdrop-filter: var(--popup-glass-filter);
+  -webkit-backdrop-filter: var(--popup-glass-filter);
+}
+
+.close-guard-heading { display: flex; align-items: center; gap: 14px; }
+.close-guard-warning { display: grid; place-items: center; color: #fbbf24; flex: 0 0 32px; }
+.close-guard-warning svg { display: block; }
+.close-guard-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.close-guard-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.close-guard-cancel { background: rgba(148, 163, 184, .08); border: 1px solid rgba(148, 163, 184, .22); color: #e2e8f0; }
+.close-guard-discard { background: rgba(239, 68, 68, .1); border: 1px solid rgba(248, 113, 113, .3); color: #fca5a5; }
+.close-guard-actions .close-guard-save { background: linear-gradient(135deg, #2563eb, #4f46e5); border: 1px solid rgba(147, 197, 253, .22); color: #fff; font-weight: 600; }
+.close-guard-actions button:hover { filter: brightness(1.15); }
+.close-guard-actions button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }

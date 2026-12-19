@@ -1,0 +1,23 @@
+{
+  "productName": "Genie 3D",
+  "mainBinaryName": "genie3d",
+  "identifier": "com.genie3d.previewalpha",
+  "bundle": {
+    "targets": ["nsis"],
+    "resources": {
+      "../../distribution/stage-windows-alpha/payload/": "payload/",
+      "../../distribution/stage-windows-alpha/python/": "python/"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

@@ -1,0 +1,213 @@
+/* Let the user explore the highlighted editors. Closing one resumes the same step. */
+body:has(.history-workspace[data-tour-paused]) :is(.tour-viewport, .tour-highlight, .tutorial-reference-pill) {
+  display: none;
+}
+
+.tour-stack {
+  --tour-width: 510px;
+  --arrow-size: 32px;
+  --arrow-gap: 12px;
+  position: fixed;
+  z-index: 950;
+  grid-template-columns: var(--arrow-size) minmax(0, 1fr) var(--arrow-size);
+  column-gap: var(--arrow-gap);
+  width: min(calc(var(--tour-width) + 2 * (var(--arrow-size) + var(--arrow-gap))), 100vw - 32px);
+  pointer-events: none;
+}
+.tour-stack.tour-viewport {
+  --tour-width: clamp(274px, 34vw - 30px, 404px);
+  max-width: calc(100vw - 100px);
+}
+/* Keep both controls level with the front card, excluding the exposed top edges. */
+.guidance-stack.tour-stack > [data-depth] { grid-column: 2; }
+.tour-side-arrow {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #d5e5ff38;
+  background: linear-gradient(155deg, #d0e3ff1c, #829eff08), #141c3080;
+  backdrop-filter: blur(14px) saturate(135%);
+  box-shadow: inset 0 1px 0 #ffffff12, 0 3px 12px #0003;
+  color: #d6e5ff;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.tour-side-arrow:disabled { opacity: .46; cursor: default; }
+.tour-side-arrow:enabled:hover { background-color: #3e609e75; border-color: #afd6ff80; color: white; }
+.tour-side-arrow:enabled:active { background-color: #577fb999; }
+.tour-side-arrow:focus-visible { outline: 2px solid #94cbff; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tour-side-arrow { transition: background-color .16s, border-color .16s, color .16s; }
+}
+@media (max-width: 620px) {
+  .tour-stack { --arrow-size: 26px; --arrow-gap: 6px; }
+}
+.tour-layer { border-radius: 22px; overflow: hidden; }
+.is-tight .tour-layer { border-radius: 17px; }
+
+/* A short horizontal card leaves the center of the model available for practice. */
+.guidance-card.is-tour {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  background: radial-gradient(ellipse at 30% 0%, #232b48, transparent 70%), #111625;
+  border-color: #ffffff29;
+  box-shadow: inset 0 1px 0 #ffffff17, 0 8px 26px #0005;
+  text-align: left;
+}
+
+.tour-viewport .guidance-card {
+  grid-template-columns: 24% minmax(0, 1fr);
+}
+
+.is-tour .guidance-hero {
+  position: static;
+  aspect-ratio: auto;
+  max-height: none;
+}
+
+.tour-stack .guidance-ink {
+  right: 38%;
+  opacity: .85;
+  mask-image: linear-gradient(90deg, black, #000b 26%, #0001 57%, transparent 84%);
+}
+
+.is-tour .guidance-art {
+  width: 78%;
+  height: auto;
+}
+
+.guidance-card.is-tour .guidance-body {
+  position: relative;
+  padding: 15px 18px 13px 0;
+  text-align: left;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.is-tour .guidance-copy-col { gap: 4px; }
+.is-tour .guidance-eyebrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: .085em;
+  color: var(--tip-accent);
+}
+
+.guidance-steps { display: flex; align-items: center; gap: 5px; }
+.guidance-steps span { width: 6px; height: 6px; border-radius: 6px; background: #ffffff38; }
+.guidance-steps [data-complete=true] { background: color-mix(in srgb, var(--tip-accent) 60%, transparent); }
+.guidance-steps [data-current=true] { width: 20px; background: var(--tip-accent); }
+
+.guidance-card.is-tour .guidance-title { font-size: 16px; letter-spacing: -.025em; margin-top: 2px; }
+.is-tour .guidance-text { line-height: 1.4; color: #c8d0e3; text-wrap: pretty; }
+.is-tour .guidance-actions { gap: 6px; justify-content: flex-end; }
+
+.guidance-card.is-tour .guidance-secondary-btn,
+.is-tour .tour-back {
+  min-height: 30px;
+  font-size: 12px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 99px;
+  color: #d3ddf2;
+  background: #ffffff0f;
+  cursor: pointer;
+}
+
+.guidance-card.is-tour .guidance-secondary-btn {
+  margin: 0 auto 0 -7px;
+  padding: 0 7px;
+  background: transparent;
+  color: #acb8d2;
+}
+
+.is-tour .tour-back:hover,
+.guidance-card.is-tour .guidance-secondary-btn:hover { background: #ffffff18; color: white; }
+
+.guidance-card.is-tour .guidance-primary-btn {
+  flex: none;
+  min-height: 32px;
+  padding: 0 12px 0 15px;
+  font-size: 12px;
+  gap: 5px;
+  background: var(--tip-accent);
+}
+.guidance-card.is-tour .guidance-primary-btn:hover { background: white; opacity: 1; }
+
+/* Highlight the measured control itself without intercepting input or changing layout. */
+.tour-highlight {
+  position: fixed;
+  pointer-events: none;
+  z-index: 949;
+  border-radius: 8px;
+  outline: 2px solid var(--tip-accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--tip-accent) 28%, transparent);
+}
+.tour-highlight[data-target=omnibox] { border-radius: 22px; }
+.tour-highlight[data-target=modes] { border-radius: 99px; }
+.tour-highlight::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--tip-accent);
+  rotate: 45deg;
+  border-radius: 2px;
+}
+.tour-highlight[data-side=right]::after { top: calc(50% - 5px); right: -9px; }
+.tour-highlight[data-side=bottom]::after { bottom: -9px; left: calc(50% - 5px); }
+.tour-highlight[data-side=top]::after { top: -9px; left: calc(50% - 5px); }
+.tour-highlight[data-target=omnibox]::after { left: 18%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tour-layer {
+    transition: transform .5s ease-in-out;
+    animation: guidance-card-in .28s ease-in-out;
+  }
+  .tour-highlight, .is-tour :is(.guidance-art, .guidance-title, .guidance-text) {
+    animation: guidance-card-in .28s ease-in-out;
+  }
+  .guidance-steps span { transition: width .26s ease-in-out, background .26s ease-in-out; }
+  .is-tour .guidance-primary-btn { transition: background .26s ease-in-out; }
+}
+
+.guidance-card.is-tour.is-tight { grid-template-columns: 19% minmax(0, 1fr); border-radius: 17px; }
+.guidance-card.is-tour.is-tight .guidance-body { padding: 7px 12px 7px 0; gap: 3px; }
+.is-tour.is-tight .guidance-copy-col { gap: 2px; }
+.guidance-card.is-tour.is-tight .guidance-title { margin: 0; font-size: 14px; }
+.is-tour.is-tight .guidance-text { font-size: 11.5px; line-height: 1.28; }
+.is-tour.is-tight .guidance-art { max-height: 72px; }
+.guidance-card.is-tour.is-tight .guidance-actions button { min-height: 26px; }
+@media (max-width: 1120px) {
+  .tour-viewport .guidance-card { grid-template-columns: 21% minmax(0, 1fr); }
+  .tour-viewport .guidance-card .guidance-body { padding: 12px 12px 10px 0; gap: 7px; }
+  .tour-viewport .guidance-card .guidance-title { font-size: 14px; }
+  .tour-viewport .guidance-text { font-size: 12px; }
+  .tour-viewport .guidance-actions { gap: 3px; margin-left: -20%; }
+  .tour-viewport .guidance-card .guidance-actions button { padding: 0 7px; font-size: 11px; }
+  .tour-viewport .guidance-steps { gap: 3px; }
+  .tour-viewport .guidance-steps span { width: 5px; height: 5px; }
+  .tour-viewport .guidance-steps [data-current=true] { width: 14px; }
+  .tour-viewport .guidance-eyebrow { font-size: 9px; }
+}
+@media (max-width: 470px) {
+  .guidance-card.is-tour { grid-template-columns: 22% minmax(0, 1fr); }
+  .guidance-card.is-tour .guidance-actions { gap: 3px; }
+  .guidance-card.is-tour .guidance-actions button { padding: 0 7px; font-size: 11px; }
+  .guidance-steps { gap: 3px; }
+  .guidance-steps span { width: 5px; height: 5px; }
+  .guidance-steps [data-current=true] { width: 14px; }
+}
+@media (max-width: 410px) {
+  .tour-drop .guidance-card.is-tour { grid-template-columns: minmax(0, 1fr); }
+  .tour-drop .is-tour .guidance-hero { display: none; }
+  .tour-drop .guidance-card.is-tour .guidance-body { padding-inline: 8px; }
+  .tour-drop .guidance-card.is-tour .guidance-actions button { padding-inline: 5px; }
+}

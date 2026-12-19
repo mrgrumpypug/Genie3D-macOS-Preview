@@ -1,0 +1,5 @@
+.titlebar-history { display: flex; align-items: center; gap: 0; margin-right: 4px; flex-shrink: 0; -webkit-app-region: no-drag; }
+.titlebar-history button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--titlebar-fg); cursor: pointer; }
+.titlebar-history button:hover:not(:disabled) { background: var(--bg-hover); }
+.titlebar-history button:disabled { opacity: .3; cursor: default; }
+.titlebar-history button:focus-visible { outline: 2px solid var(--accent, #60a5fa); outline-offset: -2px; }

@@ -1,0 +1,7 @@
+.printer-brands { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.printer-brands button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px 3px; font-weight:600; }
+.printer-pane button[aria-pressed=true] { background:#1e427455; border-color:#60a5fa; color:white; }
+.printer-options { display:flex; gap:10px; flex-wrap:wrap; }
+.printer-target { padding:18px; border-radius:12px; background:#0f172a70; border:1px solid #334155; }
+.printer-target > span { float:right; color:#93c5fd; font-size:12px; }
+.printer-target .slicer-setup { margin-bottom:0; }

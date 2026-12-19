@@ -1,0 +1,264 @@
+[
+  {
+    "id": "hunyuan21",
+    "name": "Hunyuan3D 2.1",
+    "repository": "tencent/Hunyuan3D-2.1",
+    "revision": "0b94677654c57bb9a6b6845cd7b704ccf551d327",
+    "patterns": [
+      "hunyuan3d-dit-v2-1/config.yaml",
+      "hunyuan3d-dit-v2-1/model.fp16.ckpt"
+    ],
+    "default": true,
+    "purpose": "Image-to-3D generation",
+    "files": [
+      {
+        "path": "hunyuan3d-dit-v2-1/config.yaml",
+        "size": 2078,
+        "sha256": null,
+        "git_blob": "695b7d5c6ba96a7f1f849430da23b21c682d8116"
+      },
+      {
+        "path": "hunyuan3d-dit-v2-1/model.fp16.ckpt",
+        "size": 7366389768,
+        "sha256": "6b519fc7242f78e9b5f47ea4d55668fe3d944a2d27332f4ca68d29a6ff603f5e",
+        "git_blob": "3dd05dc4116bcbb36a6d82d6431abca613c035dc"
+      }
+    ]
+  },
+  {
+    "id": "flux2-klein-4b",
+    "name": "FLUX.2 klein 4B",
+    "repository": "black-forest-labs/FLUX.2-klein-4B",
+    "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+    "patterns": [
+      "model_index.json",
+      "scheduler/*",
+      "text_encoder/*",
+      "tokenizer/*",
+      "transformer/*",
+      "vae/*"
+    ],
+    "default": false,
+    "purpose": "Optional text-to-image generation",
+    "files": [
+      {
+        "path": "model_index.json",
+        "size": 446,
+        "sha256": null,
+        "git_blob": "554a39bf1019138dd0b28809b745df8ef33657c8"
+      },
+      {
+        "path": "scheduler/scheduler_config.json",
+        "size": 486,
+        "sha256": null,
+        "git_blob": "7e53605e2643440b310fa554f087641893883c5f"
+      },
+      {
+        "path": "text_encoder/config.json",
+        "size": 1536,
+        "sha256": null,
+        "git_blob": "86f951d170cfd1fdc1c8a57a041e05c27b7b789b"
+      },
+      {
+        "path": "text_encoder/generation_config.json",
+        "size": 214,
+        "sha256": null,
+        "git_blob": "f5af93d0c7764fa38e3b1cd3aaba1b6307246d3b"
+      },
+      {
+        "path": "text_encoder/model-00001-of-00002.safetensors",
+        "size": 4967215360,
+        "sha256": "8c0506e7f4936fa7e26183a4fd8da4e2bdbc5990ba64ae441f965d51228f36ea",
+        "git_blob": "7d53e0b41e362367b871a196418998993ca5f5c7"
+      },
+      {
+        "path": "text_encoder/model-00002-of-00002.safetensors",
+        "size": 3077766632,
+        "sha256": "82f2bd839378541b0557bfabaf37c7d3d637071fdcb73302dedd7cf61162ce07",
+        "git_blob": "2ad5d9638d4cfb714242e21c74e7c152103bdd05"
+      },
+      {
+        "path": "text_encoder/model.safetensors.index.json",
+        "size": 32855,
+        "sha256": null,
+        "git_blob": "b65d8063815c8679d85bb919337b36fae8de75cf"
+      },
+      {
+        "path": "tokenizer/added_tokens.json",
+        "size": 707,
+        "sha256": null,
+        "git_blob": "b54f9135e44c1e81047e8d05cb027af8bc039eed"
+      },
+      {
+        "path": "tokenizer/chat_template.jinja",
+        "size": 4168,
+        "sha256": null,
+        "git_blob": "01be9b307daa2d425f7c168c9fb145a286e0afb4"
+      },
+      {
+        "path": "tokenizer/merges.txt",
+        "size": 1671853,
+        "sha256": null,
+        "git_blob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      },
+      {
+        "path": "tokenizer/special_tokens_map.json",
+        "size": 613,
+        "sha256": null,
+        "git_blob": "ac23c0aaa2434523c494330aeb79c58395378103"
+      },
+      {
+        "path": "tokenizer/tokenizer.json",
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "git_blob": "cd71f61a15a522601badb3dc960d800d9cb3766c"
+      },
+      {
+        "path": "tokenizer/tokenizer_config.json",
+        "size": 5404,
+        "sha256": null,
+        "git_blob": "ddaf69808214a44fdd26d3785b66c1367c78277a"
+      },
+      {
+        "path": "tokenizer/vocab.json",
+        "size": 2776833,
+        "sha256": null,
+        "git_blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      },
+      {
+        "path": "transformer/config.json",
+        "size": 541,
+        "sha256": null,
+        "git_blob": "f21592ae2bc9f43052e78785bde7414f219ae369"
+      },
+      {
+        "path": "transformer/diffusion_pytorch_model.safetensors",
+        "size": 7751109744,
+        "sha256": "9f29f9edcfdae452a653ffb51a534ca4decd389952c225724ff3b94042612a6e",
+        "git_blob": "31f2956c304ed56f3411305559c78db615beb577"
+      },
+      {
+        "path": "vae/config.json",
+        "size": 821,
+        "sha256": null,
+        "git_blob": "c3f38eb4c188a96a462519159356bd0fcc28cd14"
+      },
+      {
+        "path": "vae/diffusion_pytorch_model.safetensors",
+        "size": 168120878,
+        "sha256": "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04",
+        "git_blob": "0654e1768dc02cdd4859d2a3548a80102252cc5d"
+      }
+    ]
+  },
+  {
+    "id": "birefnet",
+    "name": "BiRefNet segmentation",
+    "repository": "ZhengPeng7/BiRefNet",
+    "revision": "e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4",
+    "patterns": [
+      "BiRefNet_config.py",
+      "birefnet.py",
+      "config.json",
+      "model.safetensors"
+    ],
+    "default": true,
+    "purpose": "Automatic subject segmentation",
+    "files": [
+      {
+        "path": "BiRefNet_config.py",
+        "size": 298,
+        "sha256": null,
+        "git_blob": "37c8ac58bec2f52dac34204978a7b61b69e3da76"
+      },
+      {
+        "path": "birefnet.py",
+        "size": 91896,
+        "sha256": null,
+        "git_blob": "8dea801e2b56facb8486ba351e6f91c3e664eb6d"
+      },
+      {
+        "path": "config.json",
+        "size": 405,
+        "sha256": null,
+        "git_blob": "06d8fa9d7f2f4c6f1cf0dc6e7bfd194153176a42"
+      },
+      {
+        "path": "model.safetensors",
+        "size": 444473596,
+        "sha256": "9ab37426bf4de0567af6b5d21b16151357149139362e6e8992021b8ce356a154",
+        "git_blob": "3b958f6368413c833b0abc357a1357cb78ce6d52"
+      }
+    ]
+  },
+  {
+    "id": "sam2",
+    "name": "SAM 2.1 refinement",
+    "repository": "facebook/sam2.1-hiera-tiny",
+    "revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+    "patterns": [
+      "*.json",
+      "model.safetensors"
+    ],
+    "default": true,
+    "purpose": "Interactive subject refinement",
+    "files": [
+      {
+        "path": "config.json",
+        "size": 5695,
+        "sha256": null,
+        "git_blob": "e8fa1e6d6d31299bba32d2f5759c2d156c8a6bd1"
+      },
+      {
+        "path": "model.safetensors",
+        "size": 155908064,
+        "sha256": "48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7",
+        "git_blob": "ab4d169b8fd1a8342e3f9cb4017d7a0f25ec7736"
+      },
+      {
+        "path": "preprocessor_config.json",
+        "size": 683,
+        "sha256": null,
+        "git_blob": "8499e53cb79bf1786a890021550e6994b9808f39"
+      },
+      {
+        "path": "processor_config.json",
+        "size": 95,
+        "sha256": null,
+        "git_blob": "7556f607c3581a19f545de09d8b3fc98502b9f36"
+      },
+      {
+        "path": "video_preprocessor_config.json",
+        "size": 705,
+        "sha256": null,
+        "git_blob": "aceb9b5b612e726cea11ae4db21c0964629aac3a"
+      }
+    ]
+  },
+  {
+    "id": "da3-base",
+    "name": "DA3 photo evidence",
+    "repository": "depth-anything/DA3-BASE",
+    "revision": "f4a6c9b3c95e41c82048423d3493a81ec3fa810e",
+    "patterns": [
+      "config.json",
+      "model.safetensors"
+    ],
+    "default": true,
+    "purpose": "Multi-photo Fusion pipeline",
+    "files": [
+      {
+        "path": "config.json",
+        "size": 1205,
+        "sha256": null,
+        "git_blob": "4fbbc20883d49b5c1d06683753c8ad1a8d4a97e5"
+      },
+      {
+        "path": "model.safetensors",
+        "size": 541518028,
+        "sha256": "e01067dc1659613083d9145a9a2547ccdbe6ccbbf83c4fe7b3e8a4e2bdae78b5",
+        "git_blob": "3b07f4ca8997261668cb415e7a218da915afda2c"
+      }
+    ]
+  }
+]

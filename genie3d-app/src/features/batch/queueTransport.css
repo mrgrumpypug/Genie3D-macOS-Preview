@@ -1,0 +1,16 @@
+.queue-transport { display: inline-flex; align-items: center; gap: 4px; padding: 2px; border-radius: var(--radius-sm, 8px); flex-shrink: 0; }
+.queue-transport button { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-sm, 8px); background: transparent; color: #94a3b8; cursor: pointer; }
+.queue-transport button:hover { color: #e2e8f0; background: rgba(255,255,255,.07); }
+.queue-transport .queue-transport-stop { color: #f87171; }
+.queue-transport .queue-transport-stop:hover { color: #fca5a5; background: rgba(248,113,113,.12); }
+.queue-transport button:focus-visible { outline: 2px solid #93c5fd; outline-offset: -2px; }
+.queue-transport button:disabled { opacity: .4; cursor: default; }
+.batch-queue-controls { position: relative; display: inline-flex; align-items: center; flex-shrink: 0; }
+.queue-control-error { position: absolute; top: 100%; right: 0; z-index: 15; width: 220px; padding: 8px 12px; border-radius: var(--radius-sm, 8px); background: #151b28; color: #fca5a5; font-size: 11px; white-space: normal; }
+.project-queue-heading { display: flex; align-items: center; }
+.project-queue-heading > .sidebar-section-toggle { flex: 1; min-width: 0; }
+.project-list-row > .project-generation-spinner { order: 100; margin-left: 4px; }
+.queue-pause-status { margin-left: 6px; color: #94a3b8; font-size: 11px; white-space: nowrap; }
+.project-folder-row .queue-pause-status { display: none; }
+.br-queue-toolbar { margin-left: auto; display: flex; align-items: center; flex-shrink: 0; }
+.br-queue-toolbar + .br-title { margin-left: 8px; }
