@@ -1,0 +1,26 @@
+name: Publish verified December 19 macOS preview
+on:
+  push:
+    branches: [release/macos-preview-20261219]
+    paths: [.github/workflows/publish-preview.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the original installer and attach it to the preview release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          gh run download 50527125313 --name genie3d-macos-arm64-installer
+          mv 'Genie 3D_0.1.0_aarch64.dmg' Genie3D-0.1.0-arm64.dmg
+          echo 'de1a85f1dbfc44cbe57679e4d8a51bca880794e4f0d60eafe99a1b7486497ddb  Genie3D-0.1.0-arm64.dmg' > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          gh release create macos-preview-20261219 Genie3D-0.1.0-arm64.dmg SHA256SUMS.txt \
+            --target c1f3e18f39f2a24ec6805da1bd1eecb637e764f0 --prerelease \
+            --title 'Genie3D 0.1.0 preview for Apple silicon' \
+            --notes 'December 19 preview for Apple silicon Macs. Setup downloads additional files, including model weights. Apple notarization has not been verified.'
