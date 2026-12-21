@@ -1,0 +1,42 @@
+name: Stage the validated Windows preview on the December 19 draft
+on:
+  push:
+    branches: [release/verify-windows-20261219]
+    paths: [.github/workflows/stage-windows.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the tested EXE and attach only the three release assets
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/releases/490830106" | jq -e '.draft and .prerelease and .tag_name == "windows-preview-20261219" and .target_commitish == "c1f3e18f39f2a24ec6805da1bd1eecb637e764f0" and (.assets | length) == 0'
+          gh api "repos/$GH_REPO/actions/runs/50747875902" | jq -e '.conclusion == "success" and .head_sha == "92623b0b7b7c50b6453011931c612cdfacb529ad"'
+          gh run download 50747875902 --name windows-preview-x64
+          mv 'Genie 3D_0.1.0_x64-setup.exe' Genie3D-Windows-x64-20261219-setup.exe
+          echo 'a0e42d439b1ed7b453cad13475f3d200a58ff92289c98c3d0d08de66bf67c290  Genie3D-Windows-x64-20261219-setup.exe' > SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          path = Path('build.json')
+          meta = json.loads(path.read_text())
+          assert meta['source'] == 'c1f3e18f39f2a24ec6805da1bd1eecb637e764f0' and meta['workflow'] == '92623b0b7b7c50b6453011931c612cdfacb529ad'
+          assert meta['sha256'] == 'a0e42d439b1ed7b453cad13475f3d200a58ff92289c98c3d0d08de66bf67c290' and meta['run'] == '50747875902'
+          meta['builtAs'] = meta['installer']
+          meta['installer'] = 'Genie3D-Windows-x64-20261219-setup.exe'
+          meta['sourceRepository'] = 'mrgrumpypug/Genie3D-macOS-Preview'
+          meta['buildRun'] = 'https://github.com/mrgrumpypug/Genie3D-macOS-Preview/actions/runs/50747875902'
+          meta['macOSSourceTag'] = 'macos-preview-20261219'
+          meta.pop('unsignedMsixSha256')
+          path.write_text(json.dumps(meta,indent=2)+'\n')
+          PY
+          echo '8ce9ed348b2268c10026f32c7ca1a92b16b87e8acde9fe32eec5a6846fdc7730  build.json' | sha256sum --check
+          gh release upload windows-preview-20261219 Genie3D-Windows-x64-20261219-setup.exe SHA256SUMS.txt build.json
