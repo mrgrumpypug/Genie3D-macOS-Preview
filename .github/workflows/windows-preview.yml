@@ -27,6 +27,34 @@ jobs:
           if ((git rev-parse HEAD) -ne $env:SOURCE_REV) { throw 'Wrong source revision' }
           if (Test-Path genie3d-app/src-tauri/target) { throw 'Stale build directory' }
           npm ci --prefix genie3d-app
+      - name: Supply only the three Windows wheels pinned by this revision
+        run: |
+          @'
+          from pathlib import Path
+          import io, hashlib, json, urllib.request, zipfile
+          # The Mac checkout omits Windows wheels. Recompiling even the pure
+          # Python one changes its timestamps and breaks first-run verification.
+          url = 'https://raw.githubusercontent.com/mrgrumpypug/Genie3D-Preview-Alpha-Agy/b9889b5e2f9fc505ca249214a2ea53ee771e5543/Genie3D-Windows-x64-0.1.1.0.zip'
+          with urllib.request.urlopen(url, timeout=90) as response:
+              archive = response.read(48000000)
+          assert hashlib.sha256(archive).hexdigest() == 'f20dd4360e36439ab609d29ed10a33defababb170c31bacce9fe50f1aa4e1ef3'
+          with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+              msix = bundle.read('Genie3D-Private-Alpha-Windows-x64-0.1.1.0.msix')
+          assert hashlib.sha256(msix).hexdigest() == 'eb89e0fe74660a7fdc8f122ebb45f4b27cc58bfd6cd53aa8d07d87e366104c0f'
+          root = Path('scripts/distribution')
+          target = root/'vendor/wheels'
+          target.mkdir(exist_ok=True)
+          locked = [r for r in json.loads((root/'runtime-lock.json').read_text()) if r.get('bundled')]
+          assert {r['package'] for r in locked} == {'PyMCubes','xatlas','antlr4-python3-runtime'}
+          with zipfile.ZipFile(io.BytesIO(msix)) as archive:
+              for item in locked:
+                  name = item['bundled']
+                  assert Path(name).name == name and name.endswith('.whl')
+                  data = archive.read('payload/distribution/wheels/'+name)
+                  assert len(data) == item['size'] and hashlib.sha256(data).hexdigest() == item['sha256']
+                  print(name, item['sha256'])
+                  (target/name).write_bytes(data)
+          '@ | python -
       - name: Stage and build the Windows Preview Alpha installer
         run: ./scripts/distribution/build_windows_installer.ps1
       - name: Inspect matching unsigned MSIX for offline signing
@@ -74,6 +102,11 @@ jobs:
           files = json.loads(pathlib.Path('distribution/stage-windows-alpha/inventory.json').read_text())
           for name, info in files.items():
               assert hashlib.sha256((dest/name).read_bytes()).hexdigest() == info['sha256'], name
+          payload = dest/'payload/distribution'
+          for item in json.loads((payload/'runtime-lock.json').read_text()):
+              if item.get('bundled'):
+                  wheel = payload/'wheels'/item['bundled']
+                  assert wheel.stat().st_size == item['size'] and hashlib.sha256(wheel.read_bytes()).hexdigest() == item['sha256']
           print('Verified',len(files),'installed files')
           '@ | python -
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -89,6 +122,19 @@ jobs:
           } finally {
             if (!$server.HasExited) { Stop-Process -Id $server.Id; $server.WaitForExit() }
           }
+          $app = Start-Process "$dest\genie3d.exe" -WorkingDirectory $dest -PassThru
+          try {
+            for ($n=0; $n -lt 60; $n++) {
+              if ($app.HasExited) { throw 'Installed app exited early' }
+              try { $live = Invoke-RestMethod http://127.0.0.1:8765/health -TimeoutSec 2; break } catch { Start-Sleep 1 }
+            }
+            if ($live.app -ne 'Genie 3D API' -or $live.status -ne 'ok') { throw 'Installed app did not start its backend' }
+            $child = Get-CimInstance Win32_Process -Filter "ParentProcessId = $($app.Id)" | Where-Object { $_.ExecutablePath -eq "$dest\python\python.exe" }
+            if (!$child) { throw 'The bundled Python process was not found' }
+            Write-Host "Installed desktop app launched the bundled API at port 8765"
+          } finally {
+            if (!$app.HasExited) { $app.Kill($true); $app.WaitForExit() }
+          }
           $remove = Start-Process "$dest\uninstall.exe" -ArgumentList '/S' -Wait -PassThru
           if ($remove.ExitCode -or (Test-Path "$dest\genie3d.exe")) { throw 'Uninstall failed' }
           [ordered]@{
@@ -102,6 +148,7 @@ jobs:
             setup = $status.phase
             platform = $status.platform
             health = $health.status
+            desktopBackend = $live.app
             signing = 'unsigned'
           } | ConvertTo-Json | Set-Content "$out/build.json" -Encoding utf8NoBOM
           Get-Content "$out/build.json"
