@@ -58,6 +58,7 @@ jobs:
       - name: Stage and build the Windows Preview Alpha installer
         run: ./scripts/distribution/build_windows_installer.ps1
       - name: Inspect matching unsigned MSIX for offline signing
+        id: msix
         run: |
           $bin = 'genie3d-app/src-tauri/target/release/genie3d.exe'
           if (!(Test-Path $bin)) { throw "Missing $bin" }
@@ -94,11 +95,18 @@ jobs:
           $p = Start-Process $exe.FullName -ArgumentList "/S /D=$dest" -PassThru -Wait
           if ($p.ExitCode) { throw "Installer exit $($p.ExitCode)" }
           $hash = (Get-FileHash "$dest\genie3d.exe").Hash
-          if ($hash -ne (Get-FileHash 'genie3d-app/src-tauri/target/release/genie3d.exe').Hash) { throw 'Installed binary mismatch' }
           $env:TEST_INSTALL = $dest
           @'
           import hashlib, json, os, pathlib
           dest = pathlib.Path(os.environ['TEST_INSTALL'])
+          compiled = pathlib.Path('genie3d-app/src-tauri/target/release/genie3d.exe').read_bytes()
+          # Tauri CLI 2.11.4, crates/tauri-bundler/src/bundle.rs::patch_binary
+          # substitutes the first marker for NSIS and restores the original on disk.
+          marker = b'__TAURI_BUNDLE_TYPE_VAR_UNK'
+          assert marker in compiled
+          expected = compiled.replace(marker, b'__TAURI_BUNDLE_TYPE_VAR_NSS', 1)
+          assert (dest/'genie3d.exe').read_bytes() == expected, 'Unexpected installed EXE bytes'
+          print('Verified Tauri NSIS bundle marker and all other executable bytes')
           files = json.loads(pathlib.Path('distribution/stage-windows-alpha/inventory.json').read_text())
           for name, info in files.items():
               assert hashlib.sha256((dest/name).read_bytes()).hexdigest() == info['sha256'], name
@@ -143,6 +151,7 @@ jobs:
             run = $env:GITHUB_RUN_ID
             installer = $exe.Name
             sha256 = (Get-FileHash $exe.FullName).Hash.ToLowerInvariant()
+            unbundledApplicationSha256 = (Get-FileHash 'genie3d-app/src-tauri/target/release/genie3d.exe').Hash.ToLowerInvariant()
             applicationSha256 = $hash.ToLowerInvariant()
             unsignedMsixSha256 = (Get-FileHash 'output/unsigned/*.msix').Hash.ToLowerInvariant()
             setup = $status.phase
@@ -152,6 +161,16 @@ jobs:
             signing = 'unsigned'
           } | ConvertTo-Json | Set-Content "$out/build.json" -Encoding utf8NoBOM
           Get-Content "$out/build.json"
+      - name: Retain sealed inputs briefly for diagnosis if the install test fails
+        if: failure() && steps.msix.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unverified-ci-inputs
+          retention-days: 1
+          path: |
+            output/releases/windows/
+            output/unsigned/*.msix
+            distribution/stage-windows-alpha/inventory.json
       - uses: actions/upload-artifact@v4
         with:
           name: windows-preview-x64
