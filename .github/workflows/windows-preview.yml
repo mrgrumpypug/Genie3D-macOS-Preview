@@ -1,0 +1,117 @@
+name: Build and verify Windows from the December 19 Mac source
+on:
+  push:
+    branches: [release/windows-preview-20261219]
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    env:
+      SOURCE_REV: c1f3e18f39f2a24ec6805da1bd1eecb637e764f0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c1f3e18f39f2a24ec6805da1bd1eecb637e764f0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.6'
+      - name: Check source and install frontend dependencies
+        run: |
+          if ((git rev-parse HEAD) -ne $env:SOURCE_REV) { throw 'Wrong source revision' }
+          if (Test-Path genie3d-app/src-tauri/target) { throw 'Stale build directory' }
+          npm ci --prefix genie3d-app
+      - name: Stage and build the Windows Preview Alpha installer
+        run: ./scripts/distribution/build_windows_installer.ps1
+      - name: Inspect matching unsigned MSIX for offline signing
+        run: |
+          $bin = 'genie3d-app/src-tauri/target/release/genie3d.exe'
+          if (!(Test-Path $bin)) { throw "Missing $bin" }
+          python scripts/distribution/pack_msix.py --stage distribution/stage-windows-alpha --executable $bin --output output/unsigned/Genie3D-0.1.2.0-unsigned.msix --publisher 'CN=Genie 3D Private Alpha' --version 0.1.2.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          @'
+          import hashlib, json, pathlib, struct, zipfile
+          from xml.etree import ElementTree as ET
+          path = pathlib.Path
+          exe = path('genie3d-app/src-tauri/target/release/genie3d.exe').read_bytes()
+          icons = path('genie3d-app/src-tauri/icons')
+          ico = (icons/'icon.ico').read_bytes()
+          count = struct.unpack_from('<H', ico, 4)[0]
+          assert count > 0
+          for i in range(count):
+              size, start = struct.unpack_from('<II', ico, 6+16*i+8)
+              assert size and ico[start:start+size] in exe
+          with zipfile.ZipFile(next(path('output/unsigned').glob('*.msix'))) as pkg:
+              assert pkg.testzip() is None
+              assert pkg.read('Genie3D.exe') == exe
+              assert ET.fromstring(pkg.read('AppxManifest.xml')).find('{*}Identity').get('Version') == '0.1.2.0'
+              for logo in ['StoreLogo.png', 'Square150x150Logo.png', 'Square44x44Logo.png']:
+                  assert pkg.read('Assets/'+logo) == (icons/logo).read_bytes()
+          print('Verified',count,'embedded icon frames, three package logos, executable and MSIX version')
+          '@ | python -
+      - name: Install on a clean Windows runner and test the installed payload
+        run: |
+          $out = 'output/releases/windows'
+          $installers = @(Get-ChildItem $out -Filter '*.exe')
+          if ($installers.Count -ne 1) { throw 'Expected one new installer' }
+          $exe = $installers[0]
+          if ($exe.Length -gt 157286400) { throw 'Unexpected installer size' }
+          $dest = "$env:RUNNER_TEMP\GenieWindowsTest"
+          $p = Start-Process $exe.FullName -ArgumentList "/S /D=$dest" -PassThru -Wait
+          if ($p.ExitCode) { throw "Installer exit $($p.ExitCode)" }
+          $hash = (Get-FileHash "$dest\genie3d.exe").Hash
+          if ($hash -ne (Get-FileHash 'genie3d-app/src-tauri/target/release/genie3d.exe').Hash) { throw 'Installed binary mismatch' }
+          $env:TEST_INSTALL = $dest
+          @'
+          import hashlib, json, os, pathlib
+          dest = pathlib.Path(os.environ['TEST_INSTALL'])
+          files = json.loads(pathlib.Path('distribution/stage-windows-alpha/inventory.json').read_text())
+          for name, info in files.items():
+              assert hashlib.sha256((dest/name).read_bytes()).hexdigest() == info['sha256'], name
+          print('Verified',len(files),'installed files')
+          '@ | python -
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:GENIE_DATA_DIR = "$env:RUNNER_TEMP\GenieCleanData"
+          $server = Start-Process "$dest\python\python.exe" -WorkingDirectory "$dest\payload" -ArgumentList '-m uvicorn genie3d_api.installer_setup:app --host 127.0.0.1 --port 18765' -NoNewWindow -PassThru
+          try {
+            for ($n=0; $n -lt 40; $n++) {
+              if ($server.HasExited) { throw 'Setup process exited early' }
+              try { $health = Invoke-RestMethod http://127.0.0.1:18765/health -TimeoutSec 2; break } catch { Start-Sleep 1 }
+            }
+            $status = Invoke-RestMethod http://127.0.0.1:18765/setup/status -TimeoutSec 10
+            if ($health.status -ne 'ok' -or $status.platform -ne 'windows' -or $status.phase -ne 'required') { throw 'Unexpected setup state' }
+          } finally {
+            if (!$server.HasExited) { Stop-Process -Id $server.Id; $server.WaitForExit() }
+          }
+          $remove = Start-Process "$dest\uninstall.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($remove.ExitCode -or (Test-Path "$dest\genie3d.exe")) { throw 'Uninstall failed' }
+          [ordered]@{
+            source = $env:SOURCE_REV
+            workflow = $env:GITHUB_SHA
+            run = $env:GITHUB_RUN_ID
+            installer = $exe.Name
+            sha256 = (Get-FileHash $exe.FullName).Hash.ToLowerInvariant()
+            applicationSha256 = $hash.ToLowerInvariant()
+            unsignedMsixSha256 = (Get-FileHash 'output/unsigned/*.msix').Hash.ToLowerInvariant()
+            setup = $status.phase
+            platform = $status.platform
+            health = $health.status
+            signing = 'unsigned'
+          } | ConvertTo-Json | Set-Content "$out/build.json" -Encoding utf8NoBOM
+          Get-Content "$out/build.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-preview-x64
+          path: output/releases/windows/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-msix-for-offline-signing
+          path: output/unsigned/*.msix
+          if-no-files-found: error
